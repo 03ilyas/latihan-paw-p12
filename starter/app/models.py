@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
+﻿from sqlalchemy import Column, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import relationship
 from .database import Base
 
@@ -9,7 +9,6 @@ class Mahasiswa(Base):
     id = Column(Integer, primary_key=True, index=True)
     nim = Column(String(20), unique=True, nullable=False)
     nama = Column(String(100), nullable=False)
-    aktif = Column(Boolean, nullable=False, server_default="true")
 
     krs_list = relationship("Krs", back_populates="mahasiswa", cascade="all, delete-orphan")
 
@@ -21,6 +20,7 @@ class Matkul(Base):
     kode = Column(String(20), unique=True, nullable=False)
     nama = Column(String(100), nullable=False)
     sks = Column(Integer, nullable=False)
+    deskripsi = Column(Text, nullable=True)
 
     krs_list = relationship("Krs", back_populates="matkul", cascade="all, delete-orphan")
 
